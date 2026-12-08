@@ -1,0 +1,226 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap');
+
+:root {
+  color-scheme: dark;
+  font-family: "DM Sans", "Noto Sans TC", sans-serif;
+  background: #101827;
+  color: #eef3fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --muted: #9ba8ba;
+  --panel: #202b3a;
+  --line: rgba(179, 197, 220, .09);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 14% 0%, rgba(52, 86, 118, .14), transparent 34rem),
+    #101827;
+}
+
+button { font: inherit; }
+
+.dashboard {
+  width: min(1440px, 100%);
+  margin: 0 auto;
+  padding: clamp(20px, 3.2vw, 48px);
+}
+
+.overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 30px;
+  align-items: stretch;
+}
+
+.weather-panel {
+  min-height: 330px;
+  padding: 28px;
+  overflow: hidden;
+  border: 1px solid rgba(227, 236, 248, .2);
+  border-radius: 22px;
+  background:
+    linear-gradient(120deg, rgba(226, 235, 246, .72), rgba(162, 175, 193, .72)),
+    #8793a3;
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 18px 45px rgba(0, 0, 0, .13);
+}
+
+.weather-heading, .section-heading, .sensor-title {
+  display: flex;
+  align-items: center;
+}
+
+.weather-heading { justify-content: space-between; }
+.eyebrow { margin: 0 0 6px; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; opacity: .8; }
+.weather-panel h1 { margin: 0; font-size: 17px; font-weight: 600; }
+.weather-icon { width: 58px; height: 58px; opacity: .56; }
+.weather-icon svg { width: 100%; height: 100%; }
+.temperature { margin-top: 15px; font-size: clamp(42px, 5vw, 56px); font-weight: 700; line-height: 1; letter-spacing: -.05em; }
+.temperature span { margin-left: 3px; font-size: .68em; }
+.weather-description { margin: 8px 0 0; font-size: 17px; font-weight: 600; }
+.weather-description span { margin-left: 8px; font-size: 13px; font-weight: 400; opacity: .8; }
+.location { display: flex; align-items: center; gap: 7px; margin: 22px 0 16px; font-size: 13px; opacity: .86; }
+.location svg { width: 17px; height: 17px; }
+.weather-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.weather-stat {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 9px;
+  min-height: 78px;
+  padding: 11px 14px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 13px;
+  background: rgba(245, 248, 253, .17);
+  text-align: center;
+}
+.stat-icon { grid-row: span 2; font-size: 20px; opacity: .9; }
+.stat-label { font-size: 11px; }
+.stat-label small { display: block; margin-top: 2px; opacity: .75; }
+.weather-stat strong { font-size: 19px; line-height: 1.1; }
+.weather-stat strong span { font-size: 12px; font-weight: 500; }
+
+.crop-section { display: flex; min-width: 0; flex-direction: column; }
+.section-heading { gap: 10px; min-height: 35px; margin-bottom: 12px; }
+.heading-mark { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 22px; height: 22px; font-size: 22px; line-height: 1; }
+.crop-mark { color: #39d58c; }
+.section-heading h2 { margin: 0; font-size: 17px; font-weight: 700; }
+.section-heading h2 span { display: none; margin-left: 7px; color: var(--muted); font-size: 12px; font-weight: 400; }
+.crop-grid { display: grid; flex: 1; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.crop-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 250px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 18px 10px 15px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 18px;
+  color: white;
+  text-align: center;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 10px 24px rgba(0,0,0,.18);
+  transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
+}
+.crop-green { background: linear-gradient(155deg, #16cf75 0%, #07984d 100%); }
+.crop-blue { background: linear-gradient(155deg, #3889f8 0%, #1c52d6 100%); }
+.crop-red { background: linear-gradient(155deg, #ef3f4b 0%, #cf202d 100%); }
+.crop-teal { background: linear-gradient(155deg, #13bfae 0%, #078b84 100%); }
+.status-card { width: 100%; cursor: pointer; }
+.status-card:hover { transform: translateY(-3px); filter: brightness(1.08); }
+.status-card:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.status-card.is-active { box-shadow: 0 0 0 2px rgba(255,255,255,.75), 0 10px 28px rgba(0,0,0,.25); }
+.card-orbit { position: absolute; top: 11px; left: 14px; color: rgba(255,255,255,.46); font-size: 17px; letter-spacing: 3px; }
+.crop-icon { display: grid; width: 48px; height: 48px; place-items: center; margin: 7px 0 15px; border-radius: 15px; background: rgba(255,255,255,.12); }
+.crop-icon svg { width: 24px; height: 24px; color: #fff; }
+.crop-label { min-height: 30px; color: rgba(255,255,255,.77); font-size: 10px; font-weight: 700; letter-spacing: .06em; line-height: 1.5; }
+.crop-card > strong { margin-top: 4px; font-size: clamp(17px, 2vw, 23px); font-weight: 800; line-height: 1.15; }
+.crop-subtitle { margin-top: 5px; color: rgba(255,255,255,.68); font-size: 11px; }
+.crop-pill { margin-top: 9px; padding: 4px 11px; border-radius: 99px; background: rgba(255,255,255,.16); font-size: 11px; }
+.status-note { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; color: rgba(255,255,255,.72); font-size: 11px; }
+.status-note i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.55); }
+.status-card.is-active .status-note i { background: #b6ffd8; box-shadow: 0 0 8px rgba(182,255,216,.9); }
+.irrigation-value { max-width: 105px; }
+.interaction-hint { margin: 7px 0 0; color: #708096; font-size: 10px; text-align: right; }
+
+.sensor-section { margin-top: 27px; }
+.sensor-heading { margin-bottom: 15px; }
+.sensor-mark { color: #65d8ae; }
+.sensor-heading h2 span { display: inline; }
+.updated-label { display: flex; align-items: center; gap: 7px; margin: 0 0 0 auto; color: #62d6ab; font-size: 10px; font-weight: 700; letter-spacing: .1em; }
+.updated-label > span:last-child { color: #8794a7; font-weight: 400; letter-spacing: 0; }
+.live-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #44d68d; box-shadow: 0 0 10px rgba(68,214,141,.55); }
+.sensor-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.sensor-card {
+  --accent: #ff5962;
+  display: flex;
+  min-height: 315px;
+  flex-direction: column;
+  align-items: center;
+  padding: 21px 20px 17px;
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  background: linear-gradient(145deg, rgba(35,47,63,.95), rgba(28,39,54,.96));
+  box-shadow: 0 12px 28px rgba(0,0,0,.14), inset 0 1px 0 rgba(255,255,255,.035);
+}
+.sensor-humidity { --accent: #5593ff; }
+.sensor-soil { --accent: #ff913e; }
+.sensor-rain { --accent: #35c5d5; }
+.sensor-title { align-self: stretch; gap: 10px; }
+.sensor-icon { display: grid; width: 37px; height: 37px; place-items: center; border-radius: 10px; background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); font-size: 21px; }
+.sensor-title h3 { margin: 0; font-size: 14px; font-weight: 600; }
+.sensor-title h3 small { display: none; margin-left: 5px; color: var(--muted); font-size: 11px; font-weight: 400; }
+.gauge {
+  position: relative;
+  display: grid;
+  width: 130px;
+  aspect-ratio: 1;
+  place-items: center;
+  margin: 17px 0 12px;
+  border-radius: 50%;
+  background: conic-gradient(from -90deg, var(--accent) calc(var(--value) * 1%), #374253 0);
+  transform: rotate(0deg);
+}
+.gauge::before { position: absolute; inset: 9px; border-radius: inherit; background: #202b3a; content: ""; }
+.gauge-value { position: relative; z-index: 1; font-size: 23px; font-weight: 700; }
+.sensor-reading { margin: 0; color: var(--accent); font-size: 29px; font-weight: 700; line-height: 1.2; letter-spacing: -.03em; }
+.sensor-reading small { margin-left: 3px; font-size: 13px; font-weight: 600; }
+.sensor-caption { margin: 7px 0 0; color: #96a4b8; font-size: 11px; }
+.soil-condition { color: #72dc9b; }
+.dashboard-footer { margin-top: 24px; color: #667489; font-size: 10px; letter-spacing: .12em; text-align: center; }
+.dashboard-footer span { margin: 0 5px; color: #41c989; }
+
+@media (min-width: 1200px) {
+  .crop-grid { gap: 15px; }
+  .sensor-grid { gap: 18px; }
+  .crop-card { min-height: 270px; }
+  .sensor-card { min-height: 330px; }
+  .gauge { width: 142px; margin-top: 20px; }
+}
+
+@media (max-width: 900px) {
+  .overview { grid-template-columns: 1fr; gap: 24px; }
+  .weather-panel { min-height: auto; }
+  .crop-card { min-height: 220px; }
+  .sensor-card { min-height: 290px; padding-inline: 14px; }
+  .sensor-title h3 { font-size: 13px; }
+  .sensor-title h3 small { display: block; margin: 3px 0 0; }
+}
+
+@media (max-width: 620px) {
+  .dashboard { padding: 18px 14px 28px; }
+  .weather-panel { padding: 21px; border-radius: 18px; }
+  .weather-stats { gap: 7px; }
+  .weather-stat { grid-template-columns: 1fr; gap: 3px; padding: 9px 5px; }
+  .stat-icon { grid-row: auto; font-size: 17px; }
+  .stat-label { font-size: 10px; }
+  .weather-stat strong { font-size: 16px; }
+  .crop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .crop-card { min-height: 185px; border-radius: 15px; }
+  .crop-icon { width: 42px; height: 42px; margin: 5px 0 11px; }
+  .section-heading h2 { font-size: 15px; }
+  .sensor-heading h2 span { display: none; }
+  .updated-label { gap: 5px; font-size: 9px; }
+  .sensor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .sensor-card { min-height: 250px; padding: 15px 10px; border-radius: 15px; }
+  .sensor-title { gap: 7px; }
+  .sensor-title h3 { font-size: 12px; }
+  .sensor-title h3 small { font-size: 10px; }
+  .sensor-icon { width: 31px; height: 31px; font-size: 18px; }
+  .gauge { width: min(112px, 31vw); margin: 15px 0 10px; }
+  .gauge::before { inset: 8px; }
+  .gauge-value { font-size: 20px; }
+  .sensor-reading { font-size: 25px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}

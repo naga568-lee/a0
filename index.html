@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>農場即時監控儀表板</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="dashboard">
+    <section class="overview" aria-label="農場概況">
+      <article class="weather-panel">
+        <div class="weather-heading">
+          <div>
+            <p class="eyebrow">Farm overview <span class="live-dot"></span></p>
+            <h1>農場即時監控</h1>
+          </div>
+          <span class="weather-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none">
+              <path d="M17 45h29a11 11 0 0 0 1-22 17 17 0 0 0-32-3A13 13 0 0 0 17 45Z" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </div>
+        <div class="temperature">34<span>°C</span></div>
+        <p class="weather-description">Overcast Clouds <span>多雲</span></p>
+        <p class="location">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.2" stroke="currentColor" stroke-width="1.8"/></svg>
+          Taoyuan, Taiwan
+        </p>
+        <div class="weather-stats">
+          <div class="weather-stat">
+            <span class="stat-icon">◉</span>
+            <span class="stat-label">Humidity <small>濕度</small></span>
+            <strong>48<span>%</span></strong>
+          </div>
+          <div class="weather-stat">
+            <span class="stat-icon">☂</span>
+            <span class="stat-label">Rain <small>降雨</small></span>
+            <strong>0<span>%</span></strong>
+          </div>
+          <div class="weather-stat">
+            <span class="stat-icon">≋</span>
+            <span class="stat-label">Wind <small>風速</small></span>
+            <strong>4 <span>m/s</span></strong>
+          </div>
+        </div>
+      </article>
+
+      <section class="crop-section" aria-labelledby="crop-title">
+        <div class="section-heading crop-heading">
+          <span class="heading-mark crop-mark" aria-hidden="true">◎</span>
+          <h2 id="crop-title">Current Crop Information <span>作物資訊</span></h2>
+        </div>
+        <div class="crop-grid">
+          <article class="crop-card crop-green">
+            <span class="card-orbit" aria-hidden="true">•••</span>
+            <span class="crop-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M19.5 4.5c-8.5 0-14 3.8-14 10a5 5 0 0 0 5 5c6.2 0 9-6.5 9-15Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M5.5 19.5c2-3.5 5-6 9-8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </span>
+            <span class="crop-label">SELECTED CROP</span>
+            <strong>Chilli</strong>
+            <span class="crop-subtitle">目前種植</span>
+          </article>
+          <article class="crop-card crop-blue">
+            <span class="card-orbit" aria-hidden="true">•••</span>
+            <span class="crop-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="m4 17 5-6 4 3 7-8M14 6h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="crop-label">PREDICTED YIELD</span>
+            <strong>91.6%</strong>
+            <span class="crop-pill">High Yield</span>
+          </article>
+          <button class="crop-card crop-red status-card" id="pump-card" type="button" aria-pressed="false">
+            <span class="card-orbit" aria-hidden="true">•••</span>
+            <span class="crop-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="m13 2-9 12h7l-1 8 10-13h-7l1-7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="crop-label">PUMP STATUS</span>
+            <strong class="status-value">OFF</strong>
+            <span class="status-note"><i></i><span>Inactive</span></span>
+          </button>
+          <button class="crop-card crop-teal status-card" id="irrigation-card" type="button" aria-pressed="false">
+            <span class="card-orbit" aria-hidden="true">•••</span>
+            <span class="crop-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5S5.5 10.4 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10.4 12 3.5 12 3.5Z" stroke="currentColor" stroke-width="1.8"/><path d="M9 15.5a3 3 0 0 0 3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <span class="crop-label">IRRIGATION STATUS</span>
+            <strong class="status-value irrigation-value">Not Required</strong>
+            <span class="status-note"><i></i><span>Inactive</span></span>
+          </button>
+        </div>
+        <p class="interaction-hint">點擊水泵或灌溉卡片即可切換狀態</p>
+      </section>
+    </section>
+
+    <section class="sensor-section" aria-labelledby="sensor-title">
+      <div class="section-heading sensor-heading">
+        <span class="heading-mark sensor-mark" aria-hidden="true">◴</span>
+        <h2 id="sensor-title">Live Sensor Monitoring <span>即時感測監控</span></h2>
+        <p class="updated-label"><span class="live-dot"></span> LIVE <span id="updated-time">剛剛更新</span></p>
+      </div>
+      <div class="sensor-grid">
+        <article class="sensor-card sensor-temperature" data-sensor="temperature">
+          <div class="sensor-title">
+            <span class="sensor-icon" aria-hidden="true">♨</span>
+            <h3>Temperature <small>溫度</small></h3>
+          </div>
+          <div class="gauge" style="--value:63" role="img" aria-label="溫度感測器 63%">
+            <span class="gauge-value">63%</span>
+          </div>
+          <p class="sensor-reading">31.3<small>°C</small></p>
+          <p class="sensor-caption">環境溫度</p>
+        </article>
+        <article class="sensor-card sensor-humidity" data-sensor="humidity">
+          <div class="sensor-title">
+            <span class="sensor-icon" aria-hidden="true">◉</span>
+            <h3>Humidity <small>空氣濕度</small></h3>
+          </div>
+          <div class="gauge" style="--value:69" role="img" aria-label="空氣濕度感測器 69%">
+            <span class="gauge-value">69%</span>
+          </div>
+          <p class="sensor-reading">68.5<small>%</small></p>
+          <p class="sensor-caption">空氣相對濕度</p>
+        </article>
+        <article class="sensor-card sensor-soil" data-sensor="soil">
+          <div class="sensor-title">
+            <span class="sensor-icon" aria-hidden="true">◌</span>
+            <h3>Soil Moisture <small>土壤濕度</small></h3>
+          </div>
+          <div class="gauge" style="--value:75" role="img" aria-label="土壤濕度感測器 75%">
+            <span class="gauge-value">75%</span>
+          </div>
+          <p class="sensor-reading">75.0<small>%</small></p>
+          <p class="sensor-caption soil-condition">Wet · 土壤濕潤</p>
+        </article>
+        <article class="sensor-card sensor-rain" data-sensor="rain">
+          <div class="sensor-title">
+            <span class="sensor-icon" aria-hidden="true">☂</span>
+            <h3>Rain Probability <small>降雨機率</small></h3>
+          </div>
+          <div class="gauge" style="--value:28" role="img" aria-label="降雨機率感測器 28%">
+            <span class="gauge-value">28%</span>
+          </div>
+          <p class="sensor-reading">28.0<small>%</small></p>
+          <p class="sensor-caption">未來降雨機率</p>
+        </article>
+      </div>
+      <footer class="dashboard-footer">SMART FARM <span>•</span> 農業智慧監控系統</footer>
+    </section>
+  </main>
+</body>
+</html>
